@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IoT Dashboard</title>
+</head>
+<body>
+    <h1>IoT データ</h1>
+    <div id="data">---</div>
+
+    <button onclick="send('ON')">ON</button>
+    <button onclick="send('OFF')">OFF</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+
+        socket.on('data', (msg) => {
+            document.getElementById('data').innerText = msg;
+        });
+
+        function send(msg) {
+            fetch('/send/' + msg);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto
+    ports:
+      - "1883:1883"
+
+  nodeapp:
+    build: ./app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mosquitto
+
